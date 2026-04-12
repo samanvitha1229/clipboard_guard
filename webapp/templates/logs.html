@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="bg-slate-800 rounded p-6 shadow">
+<div class="bg-white rounded p-6 shadow border border-gray-200">
   <div class="flex justify-between items-center mb-4">
     <h2 class="text-2xl font-semibold">Event Logs</h2>
     <div class="space-x-2">
@@ -16,14 +16,14 @@
   <div class="space-y-2 max-h-[480px] overflow-auto">
     {% if logs %}
       {% for r in logs %}
-        <div class="p-3 bg-slate-900 rounded">
-          <div class="text-xs text-slate-400">{{ r.timestamp }}</div>
+        <div class="p-3 bg-gray-100 rounded">
+          <div class="text-xs text-gray-400">{{ r.timestamp }}</div>
           <div class="text-sm"><strong>{{ r.event }}</strong> — New: {{ r.new_clip }}</div>
-          <div class="text-xs text-slate-500">meta: {{ r.meta }}</div>
+          <div class="text-xs text-gray-500">meta: {{ r.meta }}</div>
         </div>
       {% endfor %}
     {% else %}
-      <div class="text-slate-400 text-sm italic">No logs available.</div>
+      <div class="text-gray-400 text-sm italic">No logs available.</div>
     {% endif %}
   </div>
 </div>

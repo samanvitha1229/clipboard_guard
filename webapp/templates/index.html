@@ -2,22 +2,22 @@
 {% block content %}
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
   <!-- Clipboard card -->
-  <div class="col-span-2 bg-slate-800 rounded-lg p-6 shadow">
+  <div class="col-span-2 bg-white rounded-lg p-6 shadow border border-gray-200">
     <h2 class="text-2xl font-semibold mb-3">Live Clipboard</h2>
-    <div id="clipboardBox" class="bg-slate-900 p-4 rounded text-sm break-words min-h-[120px]"></div>
+    <div id="clipboardBox" class="bg-gray-100 p-4 rounded text-sm break-words min-h-[120px] text-gray-700"></div>
     <div class="mt-4 flex gap-2">
-      <button id="refreshBtn" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded">Refresh</button>
-      <button id="trustBtn" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded">Trust this</button>
-      <a href="{{ url_for('transact') }}" class="ml-auto bg-yellow-500 hover:bg-yellow-400 px-4 py-2 rounded text-slate-900">Use Address</a>
+      <button id="refreshBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded">Refresh</button>
+      <button id="trustBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded">Trust this</button>
+      <a href="{{ url_for('transact') }}" class="ml-auto bg-yellow-500 hover:bg-yellow-400 px-4 py-2 rounded text-gray-900 font-medium">Use Address</a>
     </div>
-    <p id="msg" class="text-sm text-slate-300 mt-3"></p>
+    <p id="msg" class="text-sm text-gray-500 mt-3"></p>
   </div>
 
   <!-- Recent activity -->
-  <div class="bg-slate-800 rounded-lg p-6 shadow">
+  <div class="bg-white rounded-lg p-6 shadow border border-gray-200">
     <h3 class="text-xl font-semibold mb-3">Recent Events</h3>
     <div id="events" class="space-y-2 text-sm max-h-[240px] overflow-auto">
-      <div class="text-slate-400">No events yet.</div>
+      <div class="text-gray-400">No events yet.</div>
     </div>
   </div>
 </div>
@@ -39,11 +39,11 @@ async function refreshEvents(){
   const data = await res.json();
   const node = document.getElementById('events');
   node.innerHTML = "";
-  if(!data || data.length===0){ node.innerHTML = "<div class='text-slate-400'>No events yet.</div>"; return; }
+  if(!data || data.length===0){ node.innerHTML = "<div class='text-gray-400'>No events yet.</div>"; return; }
   data.slice(0,10).forEach(d=>{
     const el = document.createElement('div');
-    el.className = "p-2 bg-slate-900 rounded";
-    el.innerHTML = `<div class="text-xs text-slate-400">${d.timestamp}</div>
+    el.className = "p-2 bg-gray-100 rounded";
+    el.innerHTML = `<div class="text-xs text-gray-400">${d.timestamp}</div>
                     <div class="text-sm"><strong>${d.event}</strong> — ${d.new_clip}</div>`;
     node.appendChild(el);
   });

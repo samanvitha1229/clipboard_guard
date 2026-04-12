@@ -15,3 +15,8 @@
 .btn-danger:hover {
     background-color: #b52b38;
 }
+
+/* Smooth transitions for interactive elements */
+button, a {
+    transition: all 0.2s ease;
+}

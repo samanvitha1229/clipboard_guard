@@ -1,58 +1,35 @@
-<!-- {% extends "base.html" %}
+{% extends "base.html" %}
 {% block content %}
-<div class="max-w-3xl mx-auto bg-slate-800 rounded p-6 shadow">
-  <h2 class="text-2xl mb-4 font-semibold">Trusted Addresses</h2>
+<div class="max-w-3xl mx-auto bg-white rounded p-6 shadow border border-gray-200">
+  <h2 class="text-2xl mb-4 font-semibold">Trusted Clipboard Hashes</h2>
 
-  <form method="post" action="{{ url_for('trusted_remove') }}">
-    <div class="space-y-2">
-      {% if trusted %}
-        {% for t in trusted %}
-          <div class="p-3 bg-slate-900 rounded flex items-center justify-between">
-            <div class="text-sm break-words">{{ t }}</div>
-            <div>
-              <button name="address" value="{{ t }}" type="submit" class="bg-red-600 px-3 py-1 rounded">Remove</button>
-            </div>
-          </div>
+  {% if trusted %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm border border-gray-200 rounded">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="text-left p-3 font-semibold text-gray-600">SHA256 (first 10 chars)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in trusted %}
+        <tr class="border-t border-gray-200 hover:bg-gray-50 transition">
+          <td class="p-3 text-gray-700 font-mono">{{ h }}</td>
+        </tr>
         {% endfor %}
-      {% else %}
-        <div class="text-slate-400">No trusted addresses yet. Copy an address and click "Trust this" on the dashboard.</div>
-      {% endif %}
-    </div>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-gray-400 italic">No trusted entries yet.</p>
+  {% endif %}
+
+  <hr class="my-6 border-gray-200">
+
+  <form action="/add_trusted" method="POST" class="flex gap-3 items-center">
+    <input type="text" name="address" placeholder="Paste text to trust" required
+           class="flex-1 p-3 rounded bg-gray-100 border border-gray-300 text-sm text-gray-800" />
+    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded font-medium">Add Trusted</button>
   </form>
 </div>
-{% endblock %} -->
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Trusted Clipboard Hashes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <nav>
-        <a href="/">Dashboard</a>
-        <a href="/logs">Logs</a>
-        <a href="/trusted">Trusted</a>
-        <a href="/transaction">Bitcoin Transaction</a>
-    </nav>
-    <div class="container">
-        <h2>Trusted Clipboard Hashes</h2>
-
-        {% if trusted %}
-        <table border="1" cellpadding="10" cellspacing="0">
-            <tr><th>SHA256 (first 10 chars)</th></tr>
-            {% for h in trusted %}
-            <tr><td>{{ h }}</td></tr>
-            {% endfor %}
-        </table>
-        {% else %}
-        <p>No trusted entries yet.</p>
-        {% endif %}
-
-        <hr>
-        <form action="/add_trusted" method="POST">
-            <input type="text" name="address" placeholder="Paste text to trust" required>
-            <button type="submit">Add Trusted</button>
-        </form>
-    </div>
-</body>
-</html>
+{% endblock %}
