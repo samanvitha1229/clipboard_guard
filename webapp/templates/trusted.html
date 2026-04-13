@@ -9,12 +9,23 @@
       <thead>
         <tr class="bg-gray-100">
           <th class="text-left p-3 font-semibold text-gray-600">SHA256 (first 10 chars)</th>
+          <th class="text-right p-3 font-semibold text-gray-600">Action</th>
         </tr>
       </thead>
       <tbody>
         {% for h in trusted %}
         <tr class="border-t border-gray-200 hover:bg-gray-50 transition">
           <td class="p-3 text-gray-700 font-mono">{{ h }}</td>
+          <td class="p-3 text-right">
+            <form action="/trusted/remove" method="POST" style="display:inline;"
+                  onsubmit="return confirm('Remove this trusted entry?');">
+              <input type="hidden" name="address" value="{{ h }}" />
+              <button type="submit"
+                      class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1.5 rounded font-medium transition shadow-sm">
+                Remove
+              </button>
+            </form>
+          </td>
         </tr>
         {% endfor %}
       </tbody>

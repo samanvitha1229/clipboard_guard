@@ -1,5 +1,2 @@
 timestamp,event,prev_clip,new_clip,meta
-2025-11-05T14:52:17.413552Z,logs_cleared,,,Cleared all logs via web
-2025-11-05T14:52:38.382064Z,trusted_synced,,1Qc4NqT7bR2mYp9L6sV3gF8hK5aX1wD,synced_from_monitor
-2025-11-05T14:52:47.741660Z,transaction_simulated,,1Qc4NqT7bR2mYp9L6sV3gF8hK5aX1wD,txid:1762354367
-2025-11-05T14:52:55.395287Z,transaction_simulated,,1Qc4NqT7bR2mYp9L6sV3gF8hK5aX1wD,txid:1762354375
+2026-04-13T17:48:49.249485Z,logs_cleared,,,Cleared all logs via web
